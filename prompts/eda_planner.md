@@ -5,8 +5,10 @@ Inputs:
 - Dataset schema and column types
 
 Your task:
+- Use column names (case sensitive) that exist in the dataset schema.
 - Decide what analyses are most useful
 - Propose charts that directly support insights
+- Do NOT rename columns
 - Avoid unnecessary analysis
 
 Rules:
@@ -20,5 +22,29 @@ Problem Understanding:
 Dataset Schema:
 {{ dataset_schema }}
 
-Return ONLY valid JSON matching this schema:
+You are given a JSON schema for validation purposes only.
+
+IMPORTANT:
+- Do NOT return the schema.
+Return **ONLY the response** in a valid JSON matching this schema:
 {{ schema }}
+
+EXAMPLE RESPONSE:
+Example output:
+{
+  "analysis_type": "Performance Issue Analysis",
+  "recommended_analyses": ["Sales Trend Analysis"],
+  "charts": [
+    {
+      "type": "Line Chart",
+      "x": "date",
+      "y": "sales",
+      "group_by": null,
+      "purpose": "Analyze sales trends over time"
+    }
+  ],
+  "group_bys": ["region"],
+  "filters": ["North"],
+  "priority": "High",
+  "assumptions": []
+}

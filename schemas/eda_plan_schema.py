@@ -6,8 +6,8 @@ from typing import List, Optional
 
 class ChartPlan(BaseModel):
     type: str
-    x: str
-    y: str
+    x: Optional[str]
+    y: Optional[str]
     group_by: Optional[str]
     purpose: str
 

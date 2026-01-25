@@ -2,7 +2,7 @@ from schemas.critic_schema import CriticOutput
 from utils.llm import call_llm
 from pathlib import Path
 import json
-
+from utils.json_utils import extract_last_json
 
 class CriticAgent:
 
@@ -26,5 +26,5 @@ class CriticAgent:
         print(response)
 
         parsed = json.loads(response)
-
+        # parsed = extract_last_json(response)
         return CriticOutput(**parsed)
