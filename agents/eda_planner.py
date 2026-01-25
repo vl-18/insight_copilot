@@ -2,6 +2,9 @@ from schemas.eda_plan_schema import EDAPlan
 from utils.llm import call_llm
 from pathlib import Path
 import json
+from utils.json_utils import extract_data_json
+
+
 
 
 class EDAPlanningAgent:
@@ -25,5 +28,18 @@ class EDAPlanningAgent:
         print(response)
 
         parsed = json.loads(response)
+        # parsed = extract_last_json(response)
 
+        # parsed = extract_data_json(
+        #     response,
+        #     required_keys=[
+        #         "analysis_type",
+        #         "recommended_analyses",
+        #         "charts",
+        #         "group_bys",
+        #         "filters",
+        #         "priority",
+        #         "assumptions",
+        #     ],
+        # )
         return EDAPlan(**parsed)

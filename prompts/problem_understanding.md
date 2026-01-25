@@ -12,5 +12,25 @@ Rules:
 User Problem:
 {{ problem_statement }}
 
-Return ONLY valid JSON matching this schema:
+Return **ONLY the response** in a valid JSON matching this schema:
 {{ schema }}
+
+EXAMPLE RESPONSE:
+{
+  "has_problem": true,
+  "problem_type": "Descriptive",
+  "key_metrics": [
+    "Operations"
+  ],
+  "time_focus": "Historical",
+  "segments_of_interest": [
+    "South"
+  ],
+  "analysis_goals": [
+    "Identify reasons for bad operations"
+  ],
+  "success_definition": null,
+  "assumptions": [
+    "Data is accurate and up-to-date"
+  ]
+}
